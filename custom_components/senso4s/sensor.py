@@ -232,11 +232,23 @@ class Senso4sSensorEntity(
         self._attr_unique_id = f"{address}_{entity_key.key}"
         # Union our domain into identifiers so pre-rc8 device registry rows
         # are still found alongside the framework's bluetooth-domain entry.
-        merged = dict(self._attr_device_info or {})
-        identifiers = set(merged.get("identifiers", set()))
+
+        device_info = self._attr_device_info
+
+        if device_info is not None:
+            merged = (
+                device_info.as_dict()
+                if isinstance(device_info, DeviceInfo)
+                else dict(device_info)
+            )
+        else:
+            merged = {}
+
+        identifiers = set(merged.get("identifiers") or set())
         identifiers.add((DOMAIN, address))
         merged["identifiers"] = identifiers
-        self._attr_device_info = merged
+
+        self._attr_device_info = DeviceInfo(**merged)   
 
     @property
     def _coordinator(self) -> Senso4sCoordinator:
