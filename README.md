@@ -96,7 +96,7 @@ it directly — no extra confirmation step.
 
 ## Device options
 
-**Settings → Devices & Services → Senso4s → Configure** has three modes.
+**Settings → Devices & Services → Senso4s → Configure** has four modes.
 
 ### Refill Tank
 
@@ -109,6 +109,14 @@ Empty.
   refresh interval)
 - Cylinder configuration (empty weight, gas capacity, usage mode) is
   unchanged
+
+### Edit Cylinder Details
+
+Use when the empty weight, gas capacity or usage mode was entered wrongly.
+Writes the new cylinder configuration to the device without zeroing.
+
+- The cylinder can **stay on the scale**
+- The measurement start date and consumption history are kept
 
 ### Recalibrate Scale
 
@@ -219,7 +227,8 @@ Fetch consumption history from the device via an active connection.
 
 ### `senso4s.write_config`
 
-Write cylinder configuration to the device.
+Write cylinder configuration to the device. The new values are also saved
+to the integration's options, so they survive a reload or restart.
 
 | Field | Description |
 |---|---|

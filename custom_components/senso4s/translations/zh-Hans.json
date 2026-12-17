@@ -96,6 +96,7 @@
         "title": "Senso4s 选项",
         "menu_options": {
           "refill_tank": "更换气瓶",
+          "edit_cylinder": "编辑气瓶参数",
           "recalibrate": "重新校准秤",
           "settings": "仅设置"
         }
@@ -130,6 +131,30 @@
         },
         "data_description": {
           "weight_unit": "输入和显示重量值的单位",
+          "low_level_threshold": "触发低气量警告的气体液位百分比",
+          "enable_history_polling": "连接设备以读取消耗历史记录，用于计算'预计用完'。如果使用仅被动蓝牙硬件，请禁用。",
+          "history_poll_interval": "历史记录更新的最大间隔时间 — 气体液位变化也会立即触发更新",
+          "m3_per_kg": "一千克液态燃气气化后的体积，供能源面板使用。默认值 0.536 为 15 °C 下的丙烷；丁烷约为 0.407。请核对供应商采用的参考温度。"
+        }
+      },
+      "edit_cylinder": {
+        "title": "编辑气瓶参数",
+        "description": "无需重新校准即可修改空瓶重量、燃气容量或使用模式。气瓶可以留在秤上。",
+        "data": {
+          "weight_unit": "重量单位",
+          "empty_weight_kg": "空罐重量",
+          "gas_capacity_kg": "气体容量",
+          "usage_mode": "使用模式",
+          "low_level_threshold": "低液位警告阈值 (%)",
+          "enable_history_polling": "启用自动历史记录轮询",
+          "history_poll_interval": "历史记录刷新间隔（分钟）",
+          "m3_per_kg": "每千克燃气体积 (m³/kg)"
+        },
+        "data_description": {
+          "weight_unit": "输入和显示重量值的单位",
+          "empty_weight_kg": "空气瓶不含气体的重量",
+          "gas_capacity_kg": "气瓶的最大气体容量",
+          "usage_mode": "设备的预设使用模式",
           "low_level_threshold": "触发低气量警告的气体液位百分比",
           "enable_history_polling": "连接设备以读取消耗历史记录，用于计算'预计用完'。如果使用仅被动蓝牙硬件，请禁用。",
           "history_poll_interval": "历史记录更新的最大间隔时间 — 气体液位变化也会立即触发更新",

@@ -100,6 +100,7 @@
         "title": "Senso4s Options",
         "menu_options": {
           "refill_tank": "Refill Tank",
+          "edit_cylinder": "Edit Cylinder Details",
           "recalibrate": "Recalibrate Scale",
           "settings": "Settings Only"
         }
@@ -134,6 +135,30 @@
         },
         "data_description": {
           "weight_unit": "Unit for entering and displaying weight values",
+          "low_level_threshold": "Gas level percentage that triggers low gas warning",
+          "enable_history_polling": "Connect to the device to read consumption history for the 'Estimated Empty' calculation. Disable if using passive-only Bluetooth hardware.",
+          "history_poll_interval": "Maximum time between history refreshes — gas level changes also trigger an immediate refresh",
+          "m3_per_kg": "Vapour volume one kilogram of liquid gas expands to, used by the Energy dashboard. The default 0.536 is propane at 15 °C; butane is about 0.407. Check the reference temperature your supplier bills at."
+        }
+      },
+      "edit_cylinder": {
+        "title": "Edit Cylinder Details",
+        "description": "Fix the empty cylinder weight, gas capacity or usage mode without recalibrating. The cylinder can stay on the scale.",
+        "data": {
+          "weight_unit": "Weight unit",
+          "empty_weight_kg": "Empty cylinder weight",
+          "gas_capacity_kg": "Gas capacity",
+          "usage_mode": "Usage mode",
+          "low_level_threshold": "Low level warning threshold (%)",
+          "enable_history_polling": "Enable automatic history polling",
+          "history_poll_interval": "History refresh interval (minutes)",
+          "m3_per_kg": "Gas volume per kg (m³/kg)"
+        },
+        "data_description": {
+          "weight_unit": "Unit for entering and displaying weight values",
+          "empty_weight_kg": "Weight of the empty gas cylinder without gas",
+          "gas_capacity_kg": "Maximum gas capacity of the cylinder",
+          "usage_mode": "Preset usage mode for the device",
           "low_level_threshold": "Gas level percentage that triggers low gas warning",
           "enable_history_polling": "Connect to the device to read consumption history for the 'Estimated Empty' calculation. Disable if using passive-only Bluetooth hardware.",
           "history_poll_interval": "Maximum time between history refreshes — gas level changes also trigger an immediate refresh",

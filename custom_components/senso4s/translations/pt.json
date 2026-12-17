@@ -96,6 +96,7 @@
         "title": "Opções Senso4s",
         "menu_options": {
           "refill_tank": "Reabastecer cilindro",
+          "edit_cylinder": "Editar dados da botija",
           "recalibrate": "Recalibrar balança",
           "settings": "Apenas definições"
         }
@@ -130,6 +131,30 @@
         },
         "data_description": {
           "weight_unit": "Unidade para inserir e exibir valores de peso",
+          "low_level_threshold": "Percentagem de nível de gás que aciona o aviso de gás baixo",
+          "enable_history_polling": "Liga-se ao dispositivo para ler o histórico de consumo para o cálculo 'Estimativa de vazio'. Desativar com hardware Bluetooth apenas passivo.",
+          "history_poll_interval": "Tempo máximo entre atualizações do histórico — alterações no nível de gás também acionam uma atualização imediata",
+          "m3_per_kg": "Volume de vapor para o qual um quilograma de gás líquido se expande, usado pelo painel de Energia. O valor predefinido 0,536 corresponde a propano a 15 °C; o butano é cerca de 0,407. Verifique a temperatura de referência do seu fornecedor."
+        }
+      },
+      "edit_cylinder": {
+        "title": "Editar dados da botija",
+        "description": "Corrija o peso da botija vazia, a capacidade de gás ou o modo de utilização sem recalibrar. A botija pode ficar na balança.",
+        "data": {
+          "weight_unit": "Unidade de peso",
+          "empty_weight_kg": "Peso do cilindro vazio",
+          "gas_capacity_kg": "Capacidade de gás",
+          "usage_mode": "Modo de utilização",
+          "low_level_threshold": "Limiar de aviso de nível baixo (%)",
+          "enable_history_polling": "Ativar consulta automática do histórico",
+          "history_poll_interval": "Intervalo de atualização do histórico (minutos)",
+          "m3_per_kg": "Volume de gás por kg (m³/kg)"
+        },
+        "data_description": {
+          "weight_unit": "Unidade para inserir e exibir valores de peso",
+          "empty_weight_kg": "Peso do cilindro de gás vazio sem gás",
+          "gas_capacity_kg": "Capacidade máxima de gás do cilindro",
+          "usage_mode": "Modo de utilização predefinido para o dispositivo",
           "low_level_threshold": "Percentagem de nível de gás que aciona o aviso de gás baixo",
           "enable_history_polling": "Liga-se ao dispositivo para ler o histórico de consumo para o cálculo 'Estimativa de vazio'. Desativar com hardware Bluetooth apenas passivo.",
           "history_poll_interval": "Tempo máximo entre atualizações do histórico — alterações no nível de gás também acionam uma atualização imediata",
