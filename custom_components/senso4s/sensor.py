@@ -148,6 +148,22 @@ SENSOR_DESCRIPTIONS: dict[str, SensorEntityDescription] = {
 ADVERT_VALUE_KEYS: tuple[str, ...] = ("gas_level", "battery", "usage_mode")
 
 
+def with_domain_identifier(
+    device_info: DeviceInfo | None, address: str
+) -> DeviceInfo:
+    """Return device_info with (DOMAIN, address) added to its identifiers."""
+    # DeviceInfo became a dataclass whose mapping use is deprecated; older HA
+    # releases still hand us a plain TypedDict.
+    if device_info is None:
+        fields: dict[str, Any] = {}
+    elif hasattr(device_info, "as_dict"):
+        fields = device_info.as_dict()
+    else:
+        fields = dict(device_info)
+    fields["identifiers"] = {*fields.get("identifiers", ()), (DOMAIN, address)}
+    return DeviceInfo(**fields)
+
+
 def _build_data_update(
     coordinator: Senso4sCoordinator,
     data: Senso4sDeviceData,
@@ -159,7 +175,7 @@ def _build_data_update(
         name=coordinator.device_name,
         manufacturer=MANUFACTURER,
         model="Senso4s PLUS" if data.is_plus_model else "Senso4s BASIC",
-        configuration_url="https://github.com/ksanislo/senso4s_ble",
+        configuration_url="https://github.com/darenshaw/senso4s_ble",
     )
 
     entity_data: dict[PassiveBluetoothEntityKey, Any] = {}
@@ -232,11 +248,9 @@ class Senso4sSensorEntity(
         self._attr_unique_id = f"{address}_{entity_key.key}"
         # Union our domain into identifiers so pre-rc8 device registry rows
         # are still found alongside the framework's bluetooth-domain entry.
-        merged = dict(self._attr_device_info or {})
-        identifiers = set(merged.get("identifiers", set()))
-        identifiers.add((DOMAIN, address))
-        merged["identifiers"] = identifiers
-        self._attr_device_info = merged
+        self._attr_device_info = with_domain_identifier(
+            self._attr_device_info, address
+        )
 
     @property
     def _coordinator(self) -> Senso4sCoordinator:

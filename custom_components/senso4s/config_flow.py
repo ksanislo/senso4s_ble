@@ -194,7 +194,7 @@ class Senso4sConfigFlow(ConfigFlow, domain=DOMAIN):
                     reason="unsupported_firmware",
                     description_placeholders={
                         "missing": missing,
-                        "issues_url": "https://github.com/ksanislo/senso4s_ble/issues",
+                        "issues_url": "https://github.com/darenshaw/senso4s_ble/issues",
                     },
                 )
 
@@ -760,7 +760,7 @@ class Senso4sOptionsFlow(OptionsFlow):
         """Initial menu to choose action."""
         return self.async_show_menu(
             step_id="init",
-            menu_options=["refill_tank", "recalibrate", "settings"],
+            menu_options=["refill_tank", "edit_cylinder", "recalibrate", "settings"],
         )
 
     async def async_step_settings(
@@ -837,6 +837,49 @@ class Senso4sOptionsFlow(OptionsFlow):
 
         except Exception as err:
             _LOGGER.exception("[%s] Error during refill: %s", self.config_entry.data.get(CONF_ADDRESS, "?"), err)
+            await self._cleanup_client()
+            return self.async_abort(reason="connection_failed")
+
+    async def async_step_edit_cylinder(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Edit cylinder config: write to device without zeroing or a new setup date."""
+        if user_input is not None:
+            self._user_input = user_input
+            return await self.async_step_edit_cylinder_write()
+
+        current = self._get_current_values()
+        return self.async_show_form(
+            step_id="edit_cylinder",
+            data_schema=self._get_full_options_schema(current),
+        )
+
+    async def async_step_edit_cylinder_write(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Write the edited cylinder config to the device."""
+        client = await self._get_ble_client()
+        if not client:
+            return self.async_abort(reason="connection_failed")
+
+        try:
+            weight_unit = self._user_input.get(CONF_WEIGHT_UNIT, DEFAULT_WEIGHT_UNIT)
+            empty_weight = self._user_input[CONF_EMPTY_WEIGHT]
+            gas_capacity = self._user_input[CONF_GAS_CAPACITY]
+            if weight_unit == UNIT_LB:
+                empty_weight = lb_to_kg(empty_weight)
+                gas_capacity = lb_to_kg(gas_capacity)
+            usage_mode = UsageMode.from_value(self._user_input[CONF_USAGE_MODE])
+
+            written = await client.write_config(empty_weight, gas_capacity, usage_mode)
+            await self._cleanup_client()
+            if not written:
+                return self.async_abort(reason="config_write_failed")
+
+            return self._save_options_entry()
+
+        except Exception as err:
+            _LOGGER.exception("[%s] Error during cylinder edit: %s", self.config_entry.data.get(CONF_ADDRESS, "?"), err)
             await self._cleanup_client()
             return self.async_abort(reason="connection_failed")
 

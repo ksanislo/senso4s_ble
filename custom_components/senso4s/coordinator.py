@@ -226,7 +226,7 @@ class Senso4sCoordinator(ActiveBluetoothProcessorCoordinator[Senso4sDeviceData])
             "manufacturer": MANUFACTURER,
             "model": model,
             "connections": {("bluetooth", self.address)},
-            "configuration_url": "https://github.com/ksanislo/senso4s_ble",
+            "configuration_url": "https://github.com/darenshaw/senso4s_ble",
         }
 
     @property

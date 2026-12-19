@@ -96,6 +96,7 @@
         "title": "Senso4s-opties",
         "menu_options": {
           "refill_tank": "Tank bijvullen",
+          "edit_cylinder": "Flesgegevens bewerken",
           "recalibrate": "Weegschaal kalibreren",
           "settings": "Alleen instellingen"
         }
@@ -130,6 +131,30 @@
         },
         "data_description": {
           "weight_unit": "Eenheid voor het invoeren en weergeven van gewichtswaarden",
+          "low_level_threshold": "Gasniveaupercentage dat de waarschuwing voor laag gas activeert",
+          "enable_history_polling": "Maakt verbinding met het apparaat om verbruiksgeschiedenis te lezen voor de berekening 'Geschat leeg'. Uitschakelen bij passieve Bluetooth-hardware.",
+          "history_poll_interval": "Maximale tijd tussen geschiedenisupdates — wijzigingen in gasniveau activeren ook onmiddellijke update",
+          "m3_per_kg": "Gasvolume waarnaar één kilogram vloeibaar gas uitzet, gebruikt door het Energie-dashboard. Standaard 0,536 is propaan bij 15 °C; butaan is ongeveer 0,407. Controleer de referentietemperatuur van uw leverancier."
+        }
+      },
+      "edit_cylinder": {
+        "title": "Flesgegevens bewerken",
+        "description": "Pas het leeggewicht, de gascapaciteit of de gebruiksmodus aan zonder opnieuw te kalibreren. De gasfles kan op de weegschaal blijven staan.",
+        "data": {
+          "weight_unit": "Gewichtseenheid",
+          "empty_weight_kg": "Gewicht lege fles",
+          "gas_capacity_kg": "Gascapaciteit",
+          "usage_mode": "Gebruiksmodus",
+          "low_level_threshold": "Waarschuwingsdrempel laag niveau (%)",
+          "enable_history_polling": "Automatische geschiedenisopvraging inschakelen",
+          "history_poll_interval": "Geschiedenis verversingsinterval (minuten)",
+          "m3_per_kg": "Gasvolume per kg (m³/kg)"
+        },
+        "data_description": {
+          "weight_unit": "Eenheid voor het invoeren en weergeven van gewichtswaarden",
+          "empty_weight_kg": "Gewicht van de lege gasfles zonder gas",
+          "gas_capacity_kg": "Maximale gascapaciteit van de fles",
+          "usage_mode": "Vooraf ingestelde gebruiksmodus voor het apparaat",
           "low_level_threshold": "Gasniveaupercentage dat de waarschuwing voor laag gas activeert",
           "enable_history_polling": "Maakt verbinding met het apparaat om verbruiksgeschiedenis te lezen voor de berekening 'Geschat leeg'. Uitschakelen bij passieve Bluetooth-hardware.",
           "history_poll_interval": "Maximale tijd tussen geschiedenisupdates — wijzigingen in gasniveau activeren ook onmiddellijke update",

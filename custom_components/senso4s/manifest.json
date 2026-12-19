@@ -15,12 +15,12 @@
       "manufacturer_id": 2508
     }
   ],
-  "codeowners": ["@ksanislo"],
+  "codeowners": ["@ksanislo", "@darenshaw"],
   "config_flow": true,
   "dependencies": ["bluetooth"],
-  "documentation": "https://github.com/ksanislo/senso4s_ble",
+  "documentation": "https://github.com/darenshaw/senso4s_ble",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/ksanislo/senso4s_ble/issues",
+  "issue_tracker": "https://github.com/darenshaw/senso4s_ble/issues",
   "requirements": ["bleak>=0.21.0", "bleak-retry-connector>=3.0.0"],
-  "version": "1.6.0-rc2"
+  "version": "1.6.0-rc3"
 }

@@ -47,6 +47,7 @@ from .const import (
 )
 from .coordinator import Senso4sCoordinator
 from .models import Senso4sDeviceData
+from .sensor import with_domain_identifier
 
 
 BINARY_SENSOR_DESCRIPTIONS: dict[str, BinarySensorEntityDescription] = {
@@ -121,7 +122,7 @@ def _build_data_update(
         name=coordinator.device_name,
         manufacturer=MANUFACTURER,
         model="Senso4s PLUS" if data.is_plus_model else "Senso4s BASIC",
-        configuration_url="https://github.com/ksanislo/senso4s_ble",
+        configuration_url="https://github.com/darenshaw/senso4s_ble",
     )
 
     descriptions = dict(BINARY_SENSOR_DESCRIPTIONS)
@@ -192,11 +193,9 @@ class Senso4sBinarySensorEntity(
         # Preserve pre-rc8 unique_id format and add our domain identifier
         # alongside the framework's bluetooth-domain one. See sensor.py.
         self._attr_unique_id = f"{address}_{entity_key.key}"
-        merged = dict(self._attr_device_info or {})
-        identifiers = set(merged.get("identifiers", set()))
-        identifiers.add((DOMAIN, address))
-        merged["identifiers"] = identifiers
-        self._attr_device_info = merged
+        self._attr_device_info = with_domain_identifier(
+            self._attr_device_info, address
+        )
 
     @property
     def _coordinator(self) -> Senso4sCoordinator:

@@ -394,7 +394,7 @@ async def _async_setup_services(hass: HomeAssistant) -> None:
 
     async def handle_write_config(call: ServiceCall) -> None:
         results = _get_coordinators_and_entries_from_service_call(hass, call)
-        for coordinator, _entry in results:
+        for coordinator, entry in results:
             if not coordinator.service_info:
                 raise ServiceValidationError(
                     f"No Bluetooth connection available for {coordinator.device_name}",
@@ -417,6 +417,17 @@ async def _async_setup_services(hass: HomeAssistant) -> None:
                             empty_weight_kg=empty_weight,
                             gas_capacity_kg=gas_capacity,
                             usage_mode=usage_mode,
+                        )
+                        # The coordinator is rebuilt from entry options on reload,
+                        # so an unsaved write would revert in HA.
+                        hass.config_entries.async_update_entry(
+                            entry,
+                            options={
+                                **entry.options,
+                                CONF_EMPTY_WEIGHT: round(empty_weight, 2),
+                                CONF_GAS_CAPACITY: round(gas_capacity, 2),
+                                CONF_USAGE_MODE: usage_mode.value,
+                            },
                         )
                         coordinator.async_request_refresh()
                     else:
