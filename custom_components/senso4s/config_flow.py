@@ -194,7 +194,7 @@ class Senso4sConfigFlow(ConfigFlow, domain=DOMAIN):
                     reason="unsupported_firmware",
                     description_placeholders={
                         "missing": missing,
-                        "issues_url": "https://github.com/ksanislo/senso4s_ble/issues",
+                        "issues_url": "https://github.com/darenshaw/senso4s_ble/issues",
                     },
                 )
 

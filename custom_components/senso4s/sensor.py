@@ -175,7 +175,7 @@ def _build_data_update(
         name=coordinator.device_name,
         manufacturer=MANUFACTURER,
         model="Senso4s PLUS" if data.is_plus_model else "Senso4s BASIC",
-        configuration_url="https://github.com/ksanislo/senso4s_ble",
+        configuration_url="https://github.com/darenshaw/senso4s_ble",
     )
 
     entity_data: dict[PassiveBluetoothEntityKey, Any] = {}

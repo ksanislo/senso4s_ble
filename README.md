@@ -1,10 +1,15 @@
 # Senso4s Home Assistant Integration
 
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
-[![GitHub Release](https://img.shields.io/github/v/release/ksanislo/senso4s_ble)](https://github.com/ksanislo/senso4s_ble/releases)
-[![License](https://img.shields.io/github/license/ksanislo/senso4s_ble)](LICENSE)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![GitHub Release](https://img.shields.io/github/v/release/darenshaw/senso4s_ble)](https://github.com/darenshaw/senso4s_ble/releases)
+[![License](https://img.shields.io/github/license/darenshaw/senso4s_ble)](LICENSE)
 
 A Home Assistant integration for the Senso4s LP/Propane Gas Cylinder Level Sensor.
+
+> **Fork of [ksanislo/senso4s_ble](https://github.com/ksanislo/senso4s_ble).**
+> Adds **Edit Cylinder Details**: fix the empty weight, gas capacity or usage
+> mode without recalibrating, and `write_config` values now survive a restart.
+> All credit for the original integration goes to Ken Sanislo.
 
 ## How it works
 
